@@ -1,6 +1,6 @@
 // édition 3D : prend la main tout de suite sur son dossier (l'autre édition, à la racine, garde le sien)
 // la page vient du réseau quand il répond ; les modèles et décors portent leur empreinte dans leur nom : une fois reçus, ils restent d'une version à l'autre
-const CACHE = 'l3d-12301742', MODELES = 'l3d-m';
+const CACHE = 'l3d-12301750', MODELES = 'l3d-m';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './manifest.webmanifest', '../icons/icon-192.png'].map(u => new Request(u, { cache: 'reload' })))).catch(() => { })); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('l3d-') && k !== CACHE && k !== MODELES).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
